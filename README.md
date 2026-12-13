@@ -1,8 +1,8 @@
 # 학습용 챗봇 설계 스킬 (designing-learning-chatbots)
 
-정답을 바로 주지 않고, 질문과 한 단계씩 커지는 힌트로 학생이 스스로 생각하게 돕는 **수업용 AI 챗봇**을 선생님이 직접 만들 수 있게 돕는 Claude 스킬입니다.
+선생님이 **수업용 AI 챗봇**을 직접 만들 수 있게 돕는 스킬입니다. 이 챗봇은 정답을 바로 주지 않고, 질문을 던지거나 작은 힌트부터 차례로 건네 학생이 스스로 생각하게 합니다. Claude에서 만들었고 Codex와 Gemini에서도 쓸 수 있습니다.
 
-선생님과 짧게 인터뷰한 뒤 설계서와 지시문(시스템 프롬프트)을 만들고, 학생 역할 시나리오로 시험해 본 다음, Claude 프로젝트, Gemini Gem, Playlab에 그대로 붙여 넣거나, 바이브코딩으로 직접 만드는 챗봇의 시스템 프롬프트로 넣을 수 있게 내 줍니다.
+스킬은 선생님과 짧게 인터뷰해 설계서와 지시문(시스템 프롬프트)을 만들고, 학생 역할을 맡아 지시문을 시험해 봅니다. 완성된 지시문은 Claude 프로젝트, Gemini Gem, Playlab에 붙여 넣거나 바이브코딩으로 만드는 챗봇의 시스템 프롬프트로 쓰면 됩니다.
 
 ![학습용 챗봇 체험 화면](docs/images/01-first-screen.jpg)
 
@@ -12,7 +12,7 @@
 
 ## 왜 이런 챗봇이 필요한가요
 
-같은 AI라도 지시문에 따라 학습 결과가 정반대로 나옵니다.
+같은 AI라도 지시문에 따라 학습 결과가 크게 달라집니다.
 
 | 연구·사례 | 결과 | 이 스킬에 담은 것 |
 |---|---|---|
@@ -20,10 +20,7 @@
 | 칸미고 무작위 실험 보도(2026) | 답을 주지 않기만 하자 학생들이 대화를 그만두었습니다. | 막히면 더 쉬운 힌트로 내려가기, 작은 진전 알아봐 주기 |
 | 싱가포르 교육부 SLS 학습 도우미 | 챗봇의 역할, 범위, 말투, 제한을 교사가 정합니다. | 교사 인터뷰로 시작하는 설계 |
 
-그래서 이 스킬은 두 가지를 함께 챙깁니다.
-
-1. **생각은 학생이 한다.** 정답과 완성된 글을 바로 주지 않습니다.
-2. **학생이 포기하지 않는다.** 막히면 힌트를 한 칸 내리고, 대화가 짧고 분명하게 끝나게 합니다.
+그래서 이 스킬로 만든 챗봇은 정답과 완성된 글을 바로 주지 않습니다. 대신 학생이 포기하지 않도록 막히면 더 쉬운 힌트를 주고, 대화가 짧고 분명하게 끝나게 합니다.
 
 ---
 
@@ -72,6 +69,34 @@
 ```
 
 또는 `skills/designing-learning-chatbots` 폴더를 `~/.claude/skills/` 아래에 복사해도 됩니다.
+
+### Codex와 Gemini
+
+이 스킬은 여러 AI 도구가 함께 쓰는 스킬 형식(`SKILL.md`가 든 폴더)이라 Codex와 Gemini에서도 읽힙니다. 아직 Claude에서만 시험해 보았으니, 다른 도구에서 써 보시고 걸리는 점을 Issues에 알려 주세요.
+
+| 도구 | 설치 방법 |
+|---|---|
+| Codex(CLI, IDE 확장, ChatGPT 데스크톱 앱) | 스킬 폴더를 `~/.agents/skills/` 아래에 복사합니다. 이 프로젝트에서만 쓰려면 프로젝트의 `.agents/skills/`에 넣습니다. |
+| Gemini CLI | 아래 명령 한 줄로 설치합니다. |
+| Antigravity CLI | 스킬 폴더를 `~/.gemini/config/skills/` 아래에 복사합니다. |
+| Gemini 웹 앱(gemini.google.com) | 스킬을 올릴 수 없습니다. 다른 도구에서 만든 지시문을 Gem에 붙여 넣어 쓰세요. |
+
+Codex에 복사하는 예(macOS, Linux):
+
+```
+git clone https://github.com/pblsketch/designing-learning-chatbots.git
+mkdir -p ~/.agents/skills
+cp -r designing-learning-chatbots/skills/designing-learning-chatbots ~/.agents/skills/
+```
+
+Gemini CLI:
+
+```
+gemini skills install https://github.com/pblsketch/designing-learning-chatbots --path skills/designing-learning-chatbots
+```
+
+- 2026년 6월 18일부터 Google AI Pro·Ultra와 무료 개인 계정은 Gemini CLI 대신 Antigravity CLI를 씁니다. 회사·기관 라이선스나 유료 API 키로 쓰는 경우에는 Gemini CLI를 계속 쓸 수 있습니다.
+- 아래 성취기준 MCP는 Codex와 Gemini에도 연결할 수 있지만, 스킬 안의 연결 안내는 Claude 기준으로 쓰여 있습니다. 다른 도구에서는 그 도구의 MCP 설정 화면이나 설정 파일에 같은 `npx` 명령을 등록해 주세요.
 
 ### 2022 개정 교육과정 성취기준 연결하기 (선택)
 
@@ -126,7 +151,7 @@
 | 7 | 기록과 교사 개입 | 마지막 요약을 선생님께 제출하게 합니다. |
 | 8 | 주제 이탈과 위험 대응 | 딴 이야기와 위험 신호에 정해진 문구로 답합니다. |
 | 9 | 메타인지와 교차 확인 | 확실히 안 것과 아직 헷갈리는 것을 나눠 쓰게 합니다. |
-| + | 포기하지 않게 하기 | 막힘이나 짜증 신호가 보이면 힌트를 한 칸 내립니다. |
+| + | 포기하지 않게 하기 | 막히거나 짜증 난 기색이 보이면 더 쉬운 힌트를 줍니다. |
 
 ---
 
