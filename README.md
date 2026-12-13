@@ -73,6 +73,20 @@
 
 또는 `skills/designing-learning-chatbots` 폴더를 `~/.claude/skills/` 아래에 복사해도 됩니다.
 
+### 2022 개정 교육과정 성취기준 연결하기 (선택)
+
+선생님들이 만들어 공개한 성취기준 MCP를 함께 연결하면, 스킬이 성취기준 코드나 단원 이름으로 **공식 원문**을 찾아 설계서와 지시문에 넣습니다. AI가 기억에 기대어 성취기준을 지어내는 일을 막을 수 있습니다. 연결하지 않아도 스킬은 그대로 쓸 수 있고, 그때는 선생님께 성취기준을 받아 넣습니다.
+
+| 학교급 | MCP | Claude Code에서 연결 |
+|---|---|---|
+| 초등학교 | [korean-elementary-learning-map-mcp](https://github.com/taehyeonglim/korean-elementary-learning-map-mcp) | `claude mcp add curriculum-kr -- npx -y korean-elementary-learning-map-mcp` |
+| 중학교·고등학교(보통교과, 과학·예술·체육 계열) | [korean-secondary-learning-map-mcp](https://github.com/raphysicst-create/korean-secondary-learning-map-mcp) | `claude mcp add curriculum-kr-secondary -- npx -y korean-secondary-learning-map-mcp` |
+| 특성화고·마이스터고(전문교과) | [korean-vocational-learning-map-mcp](https://github.com/raphysicst-create/korean-vocational-learning-map-mcp) | `claude mcp add curriculum-kr-vocational -- npx -y korean-vocational-learning-map-mcp` |
+
+- Node.js 20.11 이상이 필요합니다. Claude 데스크톱 앱은 각 저장소 README의 설정 파일 예시를 따라 주세요.
+- 세 MCP는 각 제작자의 MIT 라이선스 저작물이며, 이 저장소에는 데이터를 복사해 넣지 않고 연결 방법만 안내합니다. 교육부·국가교육위원회·NCIC의 공식 산출물은 아닙니다.
+- 스킬이 성취기준을 다루는 방법은 [`references/curriculum-standards.md`](skills/designing-learning-chatbots/references/curriculum-standards.md)에 있습니다.
+
 ---
 
 ## 쓰는 흐름
@@ -83,7 +97,7 @@
 
 | 단계 | 선생님이 하는 일 | 스킬이 하는 일 |
 |---|---|---|
-| 1. 인터뷰 | 학년, 단원, 목표, 쓸 플랫폼, 걱정되는 학생 반응을 답합니다. | 꼭 필요한 것만 묻고 나머지는 기본값으로 정합니다. |
+| 1. 인터뷰 | 학년, 단원, 목표, 쓸 플랫폼, 걱정되는 학생 반응을 답합니다. | 꼭 필요한 것만 묻고 나머지는 기본값으로 정합니다. 성취기준 MCP가 연결되어 있으면 성취기준 원문을 찾아 제안합니다. |
 | 2. 설계서 | 정해진 내용을 확인합니다. | 역할, 정답 보류 수준, 힌트 사다리, 대화 길이, 마무리 방식을 한 장에 정리합니다. |
 | 3. 원리 점검 | | 9가지 설계 원리에 비춰 빠진 것을 제안합니다. |
 | 4. 지시문 | | 복사해서 붙여 넣을 지시문을 코드 블록 하나로 씁니다. |
@@ -113,7 +127,7 @@
 | 경로 | 내용 |
 |---|---|
 | `skills/designing-learning-chatbots/SKILL.md` | 스킬 본문(인터뷰부터 전달까지 7단계) |
-| `skills/designing-learning-chatbots/references/` | 역할 6가지, 9가지 원리와 근거, 고정 규칙과 점검표, 학생 역할 시험, 지시문 뼈대, 플랫폼 안내 |
+| `skills/designing-learning-chatbots/references/` | 역할 6가지, 9가지 원리와 근거, 고정 규칙과 점검표, 학생 역할 시험, 지시문 뼈대, 플랫폼 안내, 성취기준 연결 방법 |
 | `skills/designing-learning-chatbots/assets/design-sheet.md` | 설계서 양식 |
 | `skills/designing-learning-chatbots/evals/` | 스킬 시험용 문제 2개(국어, 수학)와 채점 기준 |
 | `examples/` | 이 스킬로 만든 결과물 2개(설계서, 지시문, 시험 결과표) |
@@ -135,6 +149,7 @@
 - Bastani 외, "Generative AI without guardrails can harm learning", PNAS, 2025
 - 칸아카데미 칸미고(Khanmigo) 관련 보도와 공개 자료
 - Google의 교수학습 원리(Learning science) 프레임워크
+- 2022 개정 교육과정 성취기준 MCP: taehyeonglim(초등), raphysicst-create(중고등, 특성화고). 기반 데이터는 DECK6의 학습 지도(MIT), 성취기준 원문은 NCIC에 공개된 교육과정 고시 별책
 
 ## 라이선스
 
