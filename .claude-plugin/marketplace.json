@@ -1,0 +1,11 @@
+{
+  "name": "learning-chatbots",
+  "owner": { "name": "pblsketch" },
+  "plugins": [
+    {
+      "name": "designing-learning-chatbots",
+      "source": "./",
+      "description": "정답 대신 질문과 단계별 힌트로 학생을 이끄는 수업용 AI 챗봇 지시문을 설계하는 스킬"
+    }
+  ]
+}

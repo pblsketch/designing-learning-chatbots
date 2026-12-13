@@ -1,0 +1,8 @@
+{
+  "name": "designing-learning-chatbots",
+  "version": "0.1.0",
+  "description": "교사 인터뷰로 정답을 바로 주지 않고 힌트로 이끄는 수업용 AI 챗봇의 지시문을 설계하고, 학생 역할로 시험해 주는 스킬",
+  "author": { "name": "pblsketch" },
+  "repository": "https://github.com/pblsketch/designing-learning-chatbots",
+  "keywords": ["education", "tutor", "chatbot", "prompt", "korean"]
+}
